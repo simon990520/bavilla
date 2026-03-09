@@ -7,10 +7,13 @@ RUN apt-get update \
     bash \
     ca-certificates \
     curl \
+    dnsutils \
     git \
     jq \
+    nmap \
     python3 \
     ripgrep \
+    whois \
   && rm -rf /var/lib/apt/lists/*
 
 RUN useradd --create-home --shell /bin/bash sandbox

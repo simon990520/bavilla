@@ -2,8 +2,8 @@
 
 import module from "node:module";
 
-const MIN_NODE_MAJOR = 22;
-const MIN_NODE_MINOR = 12;
+const MIN_NODE_MAJOR = 20;
+const MIN_NODE_MINOR = 17;
 const MIN_NODE_VERSION = `${MIN_NODE_MAJOR}.${MIN_NODE_MINOR}`;
 
 const parseNodeVersion = (rawVersion) => {
@@ -25,10 +25,10 @@ const ensureSupportedNodeVersion = () => {
 
   process.stderr.write(
     `openclaw: Node.js v${MIN_NODE_VERSION}+ is required (current: v${process.versions.node}).\n` +
-      "If you use nvm, run:\n" +
-      `  nvm install ${MIN_NODE_MAJOR}\n` +
-      `  nvm use ${MIN_NODE_MAJOR}\n` +
-      `  nvm alias default ${MIN_NODE_MAJOR}\n`,
+    "If you use nvm, run:\n" +
+    `  nvm install ${MIN_NODE_MAJOR}\n` +
+    `  nvm use ${MIN_NODE_MAJOR}\n` +
+    `  nvm alias default ${MIN_NODE_MAJOR}\n`,
   );
   process.exit(1);
 };

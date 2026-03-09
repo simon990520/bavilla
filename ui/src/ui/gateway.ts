@@ -128,7 +128,7 @@ export class GatewayBrowserClient {
   private backoffMs = 800;
   private pendingConnectError: GatewayErrorInfo | undefined;
 
-  constructor(private opts: GatewayBrowserClientOptions) {}
+  constructor(private opts: GatewayBrowserClientOptions) { }
 
   start() {
     this.closed = false;
@@ -219,19 +219,19 @@ export class GatewayBrowserClient {
     const auth =
       authToken || this.opts.password
         ? {
-            token: authToken,
-            password: this.opts.password,
-          }
+          token: authToken,
+          password: this.opts.password,
+        }
         : undefined;
 
     let device:
       | {
-          id: string;
-          publicKey: string;
-          signature: string;
-          signedAt: number;
-          nonce: string;
-        }
+        id: string;
+        publicKey: string;
+        signature: string;
+        signedAt: number;
+        nonce: string;
+      }
       | undefined;
 
     if (isSecureContext && deviceIdentity) {
@@ -244,7 +244,7 @@ export class GatewayBrowserClient {
         role,
         scopes,
         signedAtMs,
-        token: deviceToken ?? null,
+        token: deviceToken ?? authToken ?? null,
         nonce,
       });
       const signature = await signDevicePayload(deviceIdentity.privateKey, payload);
